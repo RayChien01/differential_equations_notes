@@ -70,7 +70,7 @@
 \maketitle
 \tableofcontents
 
-\chapter{Introductiono to Differential Equations}
+\chapter{Introduction to Differential Equations}
 
 \section{Definitions and Terminology}
 
@@ -510,7 +510,7 @@ that is, $y_p = u_k(x)y_k(x)$ for $k = 0, 1, \ldots n$. Next, we write the ODE a
 \[\mathbf{\Phi}'\mathbf{u} + \mathbf{\Phi}\mathbf{u}' = \mathbf{A} \mathbf{\Phi}\mathbf{u} + \mathbf{F}\]
 \[\mathbf{A}\mathbf{\Phi}\mathbf{u} + \mathbf{\Phi}\mathbf{u}' = \mathbf{A} \mathbf{\Phi}\mathbf{u} + \mathbf{F}\]
 \[\mathbf{\Phi}\mathbf{u}' =  \mathbf{F}.\]
-Therefore, we can obtain $u_k$ by Cramer's rule and find a particular solution.
+Therefore, we can obtain $u_k$ by Cramer's rule and find a particular solution. Notice that $u_k$ can be added by any constant $c$ because the difference $c y_k$ satisfies the equation. Therefore, we do not need to consider the integration constant.
 
 \section{Cauchy-Euler Equations}
 \begin{definition}[Cauchy-Euler Equation]
@@ -563,16 +563,21 @@ Before jump into the next chapter to examine a particular method for singular po
 
 \begin{example}
     Consider the ODE
-    \[y' - x^2y = 0.\]
+    \[y' + x^2y = 0.\]
     Let
-    \[x = \sum_{k = 0}^{\infty} c_k x^{k}\]
+    \[y = \sum_{k = 0}^{\infty} c_k x^{k}\]
+    we have
+    \[\sum_{k = 1}^{\infty} kc_k x^{k - 1} + x^2 \sum_{k = 0}^{\infty} c_k x^{k} = 0\]
+    \[\sum_{k = 0}^{\infty} {(k+1)}c_{k+1} x^{k} + \sum_{k = 2}^{\infty} c_{k - 2} x^{k} = 0\]
+    \[
+        \begin{cases}
+        (k+3)c_{k+3} + c_k = 0, k \geq 0\\
+        c_1 = c_2 = 0.
+        \end{cases}
+    \]
+    We have
+    \[y = c_0 \sum_{k = 0}^{\infty} \frac{1}{k!}(-\frac{x^3}{3})^k = c_0e^{-\frac{x^3}{3}}.\]
 \end{example}
-
-\begin{example}
-    \[y' - y = 0\]
-\end{example}
-
-
 
 \begin{example}
     \[xy' + y = 0\]
@@ -603,6 +608,177 @@ Before jump into the next chapter to examine a particular method for singular po
     \end{cases}
     \]
 \end{example}
+
+To conclude, we consider ODEs with the form $f(x)y' + g(x)y$, where $f$ and $g$ are polynomials. Let 
+\[y = \sum_{k = 0}^{\infty} c_k x^k\]
+we have
+\begin{alignat*}{4}
+    y' &= 1c_1 x^0 &&+ 2c_2 x^1 &&+ 3c_3 x^2 &&+ \cdots \\
+    y  &= c_0  x^0 &&+ c_1  x^1 &&+ c_2  x^2 &&+ \cdots.
+\end{alignat*}
+If $f = g = 1,$ we have 
+\begin{alignat*}{4}
+    &1c_1 x^0 &&+ 2c_2 x^1 &&+ 3c_3 x^2 &&+ \cdots \\
+    +& c_0  x^0 &&+ c_1  x^1 &&+ c_2  x^2 &&+ \cdots\\
+    =& 0
+\end{alignat*}
+where $c_0$ can be arbitrary, and the rest $c_1, c_2,\ldots$ are dependent to $c_0$ by $c_k + kc_{k+1} = 0, k \geq 0.$
+
+If $f = 1, g = x^2,$ we have
+\begin{alignat*}{5}
+    &1c_1 x^0 &&+ 2c_2 x^1 &&+ 3c_3 x^2 &&+ 4c_4 x^3&&+ \cdots \\
+    & && &&+ c_0 x^2 &&+ c_1x^3 &&+ \cdots \\
+    =& 0
+\end{alignat*}
+where $c_0$ can be arbitrary, and $c_3, c_6,\ldots$ are dependent to $c_0$ by $c_k + (k+3)c_{k+3} = 0, k \geq 0.$ The rest $c_1, c_2, c_4, c_5,\ldots$ are $0$.
+
+If $f = x, g = 1,$ we have
+
+\begin{alignat*}{5}
+    & && + 1c_1 x^1 &&+ 2c_2x^2 &&+ 3c_3x^3 &&+ \cdots \\
+    +& c_0  x^0 &&+ c_1  x^1 &&+ c_2  x^2 &&+ c_3x^3 &&+ \cdots\\
+    =& 0
+\end{alignat*}
+where we get $y = 0$. However, if we let 
+\[y = \sum_{k = 0}^{\infty} c_k x^{r + k}\]
+we have
+\begin{alignat*}{5}
+    & r c_0 x^{r} && + (r + 1)c_1 x^{r + 1} &&+ (r + 2)c_2x^{r + 2} &&+ (r + 3)c_3x^{r + 3} &&+ \cdots \\
+    +& c_0  x^r &&+ c_1  x^{r + 1} &&+ c_2  x^{r + 2} &&+ c_3x^{r + 3} &&+ \cdots\\
+    =& 0
+\end{alignat*}
+where it is possible to get a solution by letting $r = -1$.
+
+If $f = x^2, g = 1,$ and we let 
+\[y = \sum_{k = 0}^{\infty} c_k x^k\]
+we have
+\begin{alignat*}{5}
+    & && &&+ 1c_1 x^2 &&+ 2c_2x^3 &&+ \cdots \\
+    +& c_0  x^0 &&+ c_1  x^1 &&+ c_2  x^2 &&+ c_3x^3 &&+ \cdots\\
+    =& 0
+\end{alignat*}
+where we obtain $y = 0$.
+If we let 
+\[y = \sum_{k = 0}^{\infty} c_k x^{r + k}\]
+we have
+\begin{alignat*}{5}
+    & && rc_0x^{r + 1} &&+ (r + 1)c_1 x^{r + 2} &&+ (r + 2)c_2x^{r + 3} &&+ \cdots \\
+    +& c_0  x^r &&+ c_1  x^{r + 1} &&+ c_2  x^{r + 2} &&+ c_3x^{r + 3} &&+ \cdots\\
+    =& 0
+\end{alignat*}
+which still hopelessly give us $y = 0$.
+
+\section{Solutions about Singular Points}
+
+\begin{definition}[Regular and Irregular Singular Points]
+    Consider ODE
+    \[\sum_{k = 0}^{n} a_k(x)y^{(k)} = 0.\]
+    If $x_0$ is a singular point, and $\displaystyle{(x - x_0)\frac{a_{n - 1}(x)}{a_n(x)}, (x - x_0)^2\frac{a_{n - 2}(x)}{a_n(x)},\ldots, (x - x_0)^{n}\frac{a_0(x)}{a_n(x)}}$ are analytic at $x_0$, then $x_0$ is called a \textbf{regular singular point.} If $x_0$ is a singular point but not regular, we call it an \textbf{irregular singular point.}
+\end{definition}
+
+In the last section, we found out some in condition, although at a singular point, we can solve the equation by letting 
+\[y = \sum_{k = 0}^{\infty} c_k x^{r + k}.\]
+In fact, the condition is that the singular point is ragular.
+
+\begin{definition}[Frobenius' Theorem]
+    Consider the ODE
+    \[\sum_{k = 0}^{zn} a_k(x)y^{(k)} = 0.\]
+    If $x = x_0$ is a regular singular point, then there exists at least one solution of the form
+    \[y = \sum_{k = 0}^{\infty} c_k x^{r + k}\]
+    converge on some interval $0 < x - x_0 < R$. The number $r$ is a constant to be determined.
+\end{definition}
+\begin{remark}
+    Besause $r$ might not be an integer, we said $0 < x - x_0 < R$ but not $|x - x_0| < R.$ If the solutions of $r$ is repeated, or their difference is an integer, then we might obtain only one independent solution. However, if the difference of the two solutions of $r$ is not an integer, then two independent solutoins is garenteed to be yielded.
+\end{remark}
+
+\section{Some Strange Functions}
+
+\begin{definition}[Gamma Function]
+    The \textbf{Gamma Function} $\Gamma: \mathbb{C} \to \mathbb{C}$ is defined as
+    \[\Gamma(z) = \int_{0}^{\infty} t^{z - 1} e^{-t} \, dt.\]
+\end{definition}
+\begin{remark}
+    By integration by part, or recurrsive property  
+    \[\Gamma(z + 1) = z\Gamma(z)\]
+    and
+    \[\Gamma(1) = 1\]
+    we have
+    \[\Gamma(n + 1) = n! \quad \text{for} \quad n \in \mathbb{N}.\]
+\end{remark}
+
+\begin{example}[Bessel's Equation]
+    The \textbf{Bessel's equation} of order $v$ is
+    \[x^2 y'' + xy' + (x^2 - v^2)y = 0.\]
+    Since $x = 0$ is a regular singular point, we apply Frobenius' theorem, let 
+    \[x = \sum_{k = 0}^{\infty} c_k x^{k + r}.\]
+    We have 
+    \[x^2 \sum_{k = 0}^{\infty} (k + r)(k + r - 1) c_k x^{k + r - 2} + x \sum_{k = 0}^{\infty} (k + r)c_k x^{k - 1} + (x^2 - v^2) \sum_{k = 0}^{\infty} c_k x^{k + r} = 0.\]
+    \[
+    \begin{cases}
+        ((k + r)(k + r - 1) + (k + r) - v^2)c_k = 0 \quad k \leq 2\\
+        ((k + r)(k + r - 1) + (k + r) - v^2)c_k + c_{k-2} = 0 \quad k > 2.
+    \end{cases}
+    \]
+    Consider the coefficient of $c_0$ is not 0.
+    \[
+    \begin{cases}
+        r^2 - v^2 = 0 \quad k \leq 2\\
+        ((k + r)- v^2)c_k + c_{k-2} = 0 \quad k > 2.
+    \end{cases}
+    \]
+    We have $r = \pm v$, then
+    \[((k \pm v)^2 - v^2)c_{k} + c_{k - 2} = 0\]
+    \[c_k = \frac{-c_{k-2}}{k(k \pm 2v)} = \frac{(-1)^{k / 2} c_0}{2 \cdot 4 \cdot 6 \cdots k \cdot (2 \pm 2v) \cdot (4 \pm 2v) \cdot (6 \pm 2v) \cdots (k \pm 2v)}.\]
+    Let $k = 2n$, we have
+    \[\frac{(-1)^{n}c_0}{2^{2n} n! (1 \pm v) \cdot (2 \pm v) \cdot (3 \pm v) \cdots (n \pm v)}.\]
+    Let 
+    \[c_0 = \frac{1}{2^v \Gamma(1 \pm 2v)}\]
+    we have
+    \[c_{2n} = \frac{(-1)^{n}c_0}{2^{2n+v} n!\Gamma(n \pm v + 1)}.\]
+    So, we obtained the \textbf{Bessel functions of the first kind}
+    \[J_v = \sum_{n = 0}^{\infty} \frac{(-1)^n}{n! \Gamma(1 + v + n)}\left(\frac{x}{2}\right)^{2n + v}\]
+    \[J_{-v} = \sum_{n = 0}^{\infty} \frac{(-1)^n}{n! \Gamma(1 - v + n)}\left(\frac{x}{2}\right)^{2n - v}.\]
+\end{example}
+
+\chapter{Fourier Series}
+
+\section{Inner Product Space of Functions}
+
+The set of functions is a vector space. Recall the inner product space, the inner product on a vector space $V$ over a field $F$ is a function that assigns, to every ordered pair of vectors $x$ and $y$ in $V$, a scalar in $F$, denoted $\langle x, y\rangle,$ such that for all $x, y$ and $z$ in $V$ and all $c$ in $F$, the following hold:
+\begin{enumerate}
+    \item $\langle x + z, y\rangle = \langle x, y\rangle + \langle z, y\rangle$.
+    \item $\langle cx, y \rangle = c \langle x, y \rangle.$
+    \item $\langle x, y \rangle = \langle x, y \rangle.$(Since we talk about $\mathbb{R} \to \mathbb{R}$ functions, we ignore the complex conjunction.)
+    \item $\langle x, x \rangle > 0$ if $x \neq 0.$
+\end{enumerate} 
+
+Here, we define the inner product of two functions $f_1$ and $f_2$ on an interval $[a, b]$ as
+\[\langle f_1, f_2 \rangle = \int_{a}^{b} f_1(x)f_2(x)\, dx.\]
+
+\begin{definition}[Orthogonal Set and Orthonormal Set]
+    A set of real-valued functions $\{\phi_0, \phi_1, \phi_2, \ldots\}$ is said to be \textbf{orthogonal} on an interval $[a, b]$ if 
+    \[\langle \phi_m, \phi_n \rangle = 0, \quad m \neq n.\]
+    If also $\|\phi_n\| = 1$ for all $n$, then the set is furthur called \textbf{orthonormal.}
+\end{definition}
+
+Recall that if $f(x) = \displaystyle{\sum_{k = 0}^{n}c_k \phi_k(x)}$ with $n < \infty$, then
+\[c_k = \frac{\langle f, \phi_k\rangle}{\|\phi_k\|^2}.\] 
+
+\section{Fourier Series}
+
+\begin{definition}[Fourier Series]
+    Let $f$ be a $2p$-periodic, integrable function on $[-p,p]$. Define
+    \[
+        a_n = \frac{1}{p}\int_{-p}^{p} f(x)\cos\frac{n\pi x}{p}\,dx \quad (n \ge 0),
+        \qquad
+        b_n = \frac{1}{p}\int_{-p}^{p} f(x)\sin\frac{n\pi x}{p}\,dx \quad (n \ge 1).
+    \]
+    The trigonometric series
+    \[
+        \frac{a_0}{2} + \sum_{n=1}^{\infty}\left(a_n \cos\frac{n\pi x}{p} + b_n \sin\frac{n\pi x}{p}\right)
+    \]
+    is called the \textbf{Fourier series} of $f$.
+\end{definition}
 
 
 \end{document}
