@@ -766,8 +766,36 @@ Recall that if $f(x) = \displaystyle{\sum_{k = 0}^{n}c_k \phi_k(x)}$ with $n < \
 
 \section{Fourier Series}
 
+\begin{theorem}
+    \[\{1, \cos \frac{\pi}{p}x, \sin \frac{2\pi}{p}x, \ldots, \sin \frac{\pi}{p}x, \cos \frac{2\pi}{p}x,\ldots\}\]
+    is orthogonal on $[-p, p].$
+\end{theorem}
+
+\begin{proof}
+    \begin{enumerate}
+        \item For $1$ and $\cos \displaystyle\frac{n\pi x}{p}$, we have
+        \[\int_{-p}^{p}1 \cdot \cos \frac{n\pi x}{p} \, dx = \left. \frac{p}{n \pi} \sin \frac{n \pi x}{p} \right]_{-p}^{p} = 0 - 0 = 0.\]
+        \item For $1$ and $\sin \displaystyle\frac{n\pi x}{p}$, we have
+        \[\int_{-p}^{p}1 \cdot \sin \frac{n\pi x}{p} \, dx = \left. \frac{-p}{n \pi}\cos \frac{n \pi x}{p} \right]_{-p}^{p} = \frac{-p}{n \pi}(-1 - (-1)) = 0.\]
+        \item For $\cos \displaystyle\frac{m\pi x}{p}$ and $\cos \displaystyle\frac{n\pi x}{p}$, we have
+        \[\int_{-p}^{p}\cos \frac{m\pi x}{p} \cdot \cos \frac{n\pi x}{p} \, dx\]
+        \[= \frac{1}{2}\int_{-p}^{p} \left(\cos \frac{(m + n)\pi x}{p} + \cos \frac{(m - n)\pi x}{p}\right)\, dx\]
+        \[= \frac{1}{2} \left[\sin \frac{(m + n)\pi x}{p} + \sin \frac{(m - n)\pi x}{p}\right]_{-p}^p = 0.\]
+        \item For $\sin \displaystyle\frac{m\pi x}{p}$ and $\sin \displaystyle\frac{n\pi x}{p}$, we have
+        \[\int_{-p}^{p}\sin \frac{m\pi x}{p} \cdot \sin \frac{n\pi x}{p} \, dx\]
+        \[= \frac{1}{2}\int_{-p}^{p} \left(- \cos \frac{(m + n)\pi x}{p} + \cos \frac{(m - n)\pi x}{p}\right)\, dx\]
+        \[= \frac{1}{2} \left[- \sin \frac{(m + n)\pi x}{p} + \sin \frac{(m - n)\pi x}{p}\right]_{-p}^p = 0.\]
+        \item For $\cos \displaystyle\frac{m\pi x}{p}$ and $\sin \displaystyle\frac{n\pi x}{p}$, we have
+        \[\int_{-p}^{p}\cos \frac{m\pi x}{p} \cdot \sin \frac{n\pi x}{p} \, dx\]
+        \[= \frac{1}{2}\int_{-p}^{p} \left(\sin \frac{(m + n)\pi x}{p} - \sin \frac{(m - n)\pi x}{p}\right)\, dx\]
+        \[= \frac{1}{2} \left[-\cos \frac{(m + n)\pi x}{p} + \cos \frac{(m - n)\pi x}{p}\right]_{-p}^p\]
+        \[= \frac{1}{2} \left[-\cos \frac{(m + n)\pi x}{p} + \cos \frac{(m + n)\pi x - 2n \pi x}{p}\right]_{-p}^p\]
+        \[= \frac{1}{2} \left[-\cos \frac{(m + n)\pi x}{p} + \cos \frac{(m + n)\pi x}{p}\right]_{-p}^p = 0.\]
+    \end{enumerate}
+\end{proof}
+
 \begin{definition}[Fourier Series]
-    Let $f$ be a $2p$-periodic, integrable function on $[-p,p]$. Define
+    Let $f$ be a function on $[-p,p]$. Define
     \[
         a_n = \frac{1}{p}\int_{-p}^{p} f(x)\cos\frac{n\pi x}{p}\,dx \quad (n \ge 0),
         \qquad
@@ -780,5 +808,53 @@ Recall that if $f(x) = \displaystyle{\sum_{k = 0}^{n}c_k \phi_k(x)}$ with $n < \
     is called the \textbf{Fourier series} of $f$.
 \end{definition}
 
+\begin{remark}
+    If $f$ is odd, then $a_n = 0$ for $n \geq 0$ because cosine function is even, so
+    \[\frac{1}{p}\int_{-p}^{p} f(x)\cos\frac{n \pi x}{p} = 0.\] Its Fourier series is called \textbf{Fourier sine series.}
+    Similarly, is $f$ is even, then $b_n = 0$ for $n \geq 1$ and its Fourier series is called \textbf{Fourier cosine series}. 
+\end{remark}
+
+Now, we examine the conditions under which Fourier series converges.
+
+\begin{definition}[Piecewise Continuous function]
+    A function is called \textbf{piecewise continuous} on a closed interval $[a, b]$ if there are
+    \begin{enumerate}
+        \item a finite number of points in $[a, b]$ at which $f$ has a finite discontinuity, and
+        \item $f$ is continuous on each open interval between.
+    \end{enumerate}
+\end{definition}
+
+\begin{theorem}
+    Let $f$ and $f'$ be piecewise continuous on the interval $[p, -p].$ Then for all $x$ in $(-p, p)$, the Fourier series of $f$ converges to $f(x)$ at a point continuity. At a point of discontinuity the Fourier series converges to
+    \[\frac{1}{2}\lim_{h \to 0}(f(x + h) + f(x - h)).\]
+\end{theorem}
+
+\begin{theorem}
+    A fourier series at $(2k+1)p$ converges to 
+    \[\frac{1}{2}\lim_{h \to 0}(f(p - h) + f(-p + h)).\]
+\end{theorem}
+
+\begin{theorem}
+    In short, set $\cos \frac{n \pi x}{p} = 1 + \frac{n^2 \pi^2 x^2}{p^2}$ and $\sin \frac{n \pi x}{p} = \frac{n \pi x}{p}.$
+\end{theorem}
+
+\chapter{Partial Differential Equations}
+
+\section{Definitions}
+
+\begin{definition}
+    Let $u$ be the dependent variable and $x$ and $y$ be the independent variables, then an equation have the form
+    \[A\frac{\partial^2 u}{\partial x^2} + B\frac{\partial^2 u}{\partial x \partial y} + C\frac{\partial^2 u}{\partial y^2} + D\frac{\partial u}{\partial x} + E\frac{\partial u}{\partial y} + F u = G,\]
+    where the coefficients $A, B, \ldots, G$ are functions of $x$ and $y$, is called a \textbf{two-variable linear second-order partial differential equation.} The equation is called \textbf{homogeneous} if $G = 0$ and \textbf{nonhomogeneous}, otherwise.
+\end{definition}
+
+\section{The Method of Separation of Variables}
+
+For a PDE
+
+\[A\frac{\partial^2 u}{\partial x^2} + B\frac{\partial^2 u}{\partial x \partial y} + C\frac{\partial^2 u}{\partial y^2} + D\frac{\partial u}{\partial x} + E\frac{\partial u}{\partial y} + F u = G,\]
+
+we assume that 
+\[u(x, y) = X(x)Y(y).\]
 
 \end{document}
