@@ -135,13 +135,13 @@ Here are the steps to solve a first order separable ODE:
 
 \begin{enumerate}
     \item We obtain 
-    \[\frac{dy}{h(y)} = g(x) \, dy.\]
+    \[\frac{dy}{h(y)} = g(x) \, dx.\]
     \item We let
-    \[p(y) = \displaystyle\frac{1}{h(x)}.\]
+    \[p(y) = \displaystyle\frac{1}{h(y)}.\]
     \item We do integration on zth sides
-    \[\int p(y) \, dy = \int h(x) \, dx.\]
-    \item Let $P$ and $H$ be antiderivatives of $p$ and $h,$ we have 
-    \[P(y) = H(x) + c,\]
+    \[\int p(y) \, dy = \int g(x) \, dx.\]
+    \item Let $P$ and $G$ be antiderivatives of $p$ and $g,$ we have 
+    \[P(y) = G(y) + c,\]
     where $c$ is a constant.
     \item Since the first-order separable ODEs can be non-linear, we may have to find a singular solution. In this case, since we considered $h(x) \neq 0$ in the previous divition, the singular solution occurs when $h(x) = 0.$ Therefore, we check if the solution has the form $y = r$, where $r$ is a constant.
 \end{enumerate}
@@ -856,5 +856,69 @@ For a PDE
 
 we assume that 
 \[u(x, y) = X(x)Y(y).\]
+
+If the equation is separable, then it reduced to two ODEs. It is hard to say this directly, we show a real example in the next sectin.
+
+\section{Wave Equation}
+
+Wave equation is a practicle example of PDE. 
+
+\begin{definition}[Wave Equation]
+    A wave equation is a PDE having the form
+    \[a^2 \frac{\partial^2 u}{\partial x^2} = \frac{\partial^2 u}{\partial t^2}.\]
+\end{definition}
+
+A wave equation with boundary condition, for example, the verticcal displacement $u(x, t)$ of a bibrating string of length $L$, satisfy the equations:
+
+\[c^2 \frac{\partial^2 u}{\partial x^2} = \frac{\partial^2 u}{\partial t^2}, \quad 0 < x < L,\]
+\[u(0, t) = u(L, t) = 0,\]
+\[u(x, 0) = f(x), \left.\frac{\partial u}{\partial t}\right]_{t = 0} = g(x), \quad 0 < x < L.\]
+
+We apply the method of separation of variables. Let $u(x, y) = X(x)T(t)$, we write the separated equations. Note that with the boundary value $u(0, t) = X(0)T(t) = u(L, t) = X(L)T(t) = 0$. We shall consider $X(0) = X(L) = 0$ for non-trivial solutions.
+
+\[a^2X''T = XT''\]
+\[\frac{X''}{X} = \frac{T''}{a^2T} = -\lambda,\]
+
+so that
+
+\[X'' + \lambda X = 0\]
+\[T'' + a^2 \lambda T = 0.\]
+
+\begin{enumerate}
+    \item $\lambda = -\alpha^2 < 0$\\
+    \[X = c_1 \cosh \alpha x + c_2 \sinh \alpha x.\]
+    \[X(0) = c_1 \cosh 0 + c_2 \sinh 0 = c_1 = 0.\]
+    \[X(L) = c_2 \sinh L = 0,\]
+    so $c_1 = c_2 = 0$ is a trivial solution.
+    \item $\lambda = 0$\\
+    \[X = c_3 + c_4 x.\]
+    Since $X(0) = X(L) = 0, c_3 = c_4 = 0$, also a trivial solution.
+    \item $\lambda = \alpha^2 > 0$\\
+    \[X = c_5 \cos \alpha x + c_6 \sin \alpha x.\]
+    We let $X = A \sin (\alpha x + \phi),$ with 
+    \[X(0) = A \sin \phi = 0\]
+    and
+    \[X(L) = A \sin (\alpha L + \phi) = 0\]
+    we have $\phi = 0$ (other $\phi$ are equivalent) and $\alpha = \frac{n \pi}{L}.$ It is easy to find 
+    \[T = c_7 \cos \frac{a n \pi t}{L} + c_8 \sin \frac{a n \pi t}{L}.\]
+    Therefore, a solution of the wave equation has the form
+    \[u(x, t) = \sum_{n = 1}^{\infty} \sin\frac{n \pi x}{L}\left(A_n \cos \frac{a n \pi t}{L} + B_n \sin \frac{a n \pi t}{L}\right).\]
+    We find it simple to apply the boundary value, because 
+    \[u(x, 0) = f(x) = \sum_{n = 1}^{\infty} A_n \sin\frac{n \pi x}{L}\]
+    and
+    \[\left.\frac{\partial u}{\partial t}\right]_{t = 0} = g(x) = \sum_{n = 1}^{\infty} \left(\frac{a n \pi}{L} B_n \right) \sin\frac{n \pi x}{L}.\]
+    Both $A_n$ and $B_n$ can be obtained by the Fouier series of $f(x)$ and $g(x).$
+\end{enumerate}
+
+\begin{remark}
+    Consider we get $X''Y = XY''$, we separate the equation as $\frac{X''}{X} = \frac{Y''}{Y} = -\lambda$. When $\lambda = 0,$ we have $X = c_1 + c_2x$ and $Y = c_3 + c_4y.$ 
+    
+    However, if we wrote $\frac{X}{X''} = \frac{Y}{Y''} = -\lambda$ instead, it doesn't yeild the same form of solution. The problem is that when we write $\frac{X}{X''} = \frac{Y}{Y''} = -\lambda$, we have to specify that this is in the condition $X'' \neq 0$ and $Y'' \neq 0$. 
+    
+    Therefore, $X'' = 0$ or $Y'' = 0$ need to be considered, and that gives us the right solution. 
+    Nevertheless, it is more convinient to write $\frac{X''}{X} = \frac{Y''}{Y} = -\lambda$, since $X = 0$ or $Y = 0$ is a trivial solution.
+
+    Consider a more complicated situation: $X'Y' = XY$. By separating it as $\frac{X'}{X} = \frac{Y}{Y'} = -\lambda,$ we are unavoidably mired in considering the case $Y' = 0.$ But lucky enough, when we look at the original equation we see that if $Y' = 0$, then $X = 0$ or $Y = 0,$ a trivial solution. 
+\end{remark}
 
 \end{document}
